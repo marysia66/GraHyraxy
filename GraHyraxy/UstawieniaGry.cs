@@ -4,11 +4,11 @@ namespace GraHyraxy
 {
     public static class UstawieniaGry
     {
-        public static int X;             
-        public static int Y;             
-        public static int LiczbaHyrax;   
-        public static int LiczbaSzop;    
-        public static int LiczbaKrokodyl; 
-        public static int LimitCzasu;
+        public static int X = 3;
+        public static int Y = 3;
+        public static int LiczbaHyrax = 1;
+        public static int LiczbaSzop = 2;
+        public static int LiczbaKrokodyl = 0;
+        public static int LimitCzasu = 30;
     }
 }

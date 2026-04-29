@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
 using System.Windows.Forms;
 
 namespace GraHyraxy
@@ -17,29 +11,35 @@ namespace GraHyraxy
             InitializeComponent();
         }
 
-        private void label5_Click(object sender, EventArgs e)
+        private void btnStart_Click(object sender, EventArgs e)
         {
-
+            Form2 gra = new Form2();
+            gra.Show();
+            this.Hide();
         }
 
-        private void label4_Click(object sender, EventArgs e)
+        private void btnUstawienia_Click(object sender, EventArgs e)
         {
-
+            Form3 ustawienia = new Form3();
+            ustawienia.ShowDialog();
         }
 
-        private void label2_Click(object sender, EventArgs e)
+        private void btnWyniki_Click(object sender, EventArgs e)
         {
-
+            if (File.Exists("wyniki.txt"))
+            {
+                string wyniki = File.ReadAllText("wyniki.txt");
+                MessageBox.Show(wyniki, "Tabela Wyników");
+            }
+            else
+            {
+                MessageBox.Show("Jeszcze nikt nie wygrał. Zagraj, aby zapisać pierwszy czas!", "Tabela Wyników");
+            }
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void btnKoniec_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
+            Application.Exit();
         }
     }
 }
